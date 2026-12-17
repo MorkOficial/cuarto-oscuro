@@ -18,7 +18,15 @@ jobs:
           java-version: 17
       - run: npm ci
       - run: npx expo prebuild --platform android --no-install
-      - run: cd android && chmod +x gradlew && ./gradlew assembleRelease --no-daemon
+      - name: Gradle
+        run: |
+          set -o pipefail
+          cd android && chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a 2>&1 | tee ../build.log
+      - name: Resumen del error
+        if: failure()
+        run: |
+          echo "::error title=gradle::$(grep -v '^$' build.log | tail -n 45 | cut -c1-200 | sed ':a;N;$!ba;s/\n/%0A/g')"
       - uses: actions/upload-artifact@v4
         with:
           name: cuarto-oscuro-apk
