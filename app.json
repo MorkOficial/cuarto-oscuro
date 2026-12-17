@@ -1,0 +1,1 @@
+{"expo":{"name":"Cuarto Oscuro","slug":"cuarto-oscuro","version":"1.0.0","orientation":"portrait","userInterfaceStyle":"dark","android":{"package":"com.morkofical.cuartooscuro","permissions":["READ_MEDIA_IMAGES","WRITE_EXTERNAL_STORAGE"]},"plugins":[["expo-media-library",{"savePhotosPermission":"Cuarto Oscuro guarda tus fotos editadas en la galería."}]]}}
